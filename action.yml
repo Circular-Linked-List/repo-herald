@@ -1,0 +1,23 @@
+name: Repo Herald
+description: Post push and CI failure notifications of a repository to Discord channels.
+author: repo-herald
+
+branding:
+  icon: bell
+  color: blue
+
+inputs:
+  push-webhook:
+    description: Discord webhook URL for push notifications. Leave empty to skip push notifications.
+    required: false
+  ci-failure-webhook:
+    description: Discord webhook URL for CI failure notifications (workflow_run event). Leave empty to skip them.
+    required: false
+  github-token:
+    description: 'Token used to list the failed jobs of a run. Needs the "actions: read" permission.'
+    required: false
+    default: ${{ github.token }}
+
+runs:
+  using: node24
+  main: dist/index.js
